@@ -1,0 +1,552 @@
+!DOCTYPE h<tml>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathQuest | سرزمین ریاضیات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --gold:#ffe29a;
+  --purple:#9b78ff;
+  --pink:#ff8ecb;
+  --glass:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:#fff;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%,#45306e 0,transparent 32%),
+    radial-gradient(circle at 85% 75%,#173d68 0,transparent 35%),
+    linear-gradient(145deg,#100e28,#171735 55%,#101b36);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white 99%,transparent),
+    radial-gradient(2px 2px at 70% 20%,white 99%,transparent),
+    radial-gradient(1px 1px at 40% 80%,white 99%,transparent),
+    radial-gradient(2px 2px at 90% 60%,white 99%,transparent);
+  background-size:180px 180px;
+}
+.container{width:min(950px,92%);margin:auto;padding:22px 0 45px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{font-size:22px;font-weight:900;color:var(--gold);letter-spacing:.5px}
+.badge{background:var(--glass);border:1px solid #ffffff25;border-radius:30px;padding:8px 14px;font-size:12px}
+.page{display:none;animation:appear .45s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel{
+  background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+  border:1px solid #ffffff25;border-radius:28px;padding:25px;
+  box-shadow:0 18px 50px #0005;backdrop-filter:blur(12px);
+}
+.hero{text-align:center;padding:35px 22px}
+.hero-art{font-size:82px;filter:drop-shadow(0 8px 18px #ffcf6b55);margin:0 0 5px}
+h1{font-size:clamp(35px,8vw,64px);margin:5px 0;color:var(--gold);text-shadow:0 4px 25px #ffcf6b55}
+h2{margin:8px 0 14px;font-size:25px}
+.subtitle{color:#d8d5f0;line-height:2}
+input{
+  width:min(100%,360px);padding:15px 18px;border-radius:15px;
+  border:1px solid #ffffff40;background:#ffffff12;color:white;
+  font:inherit;text-align:center;outline:none;margin:12px 0;
+}
+input::placeholder{color:#c5bfdc}
+.btn{
+  border:0;border-radius:15px;padding:13px 23px;font:inherit;font-weight:800;
+  cursor:pointer;color:#211738;background:linear-gradient(100deg,#ffe29a,#ffb6d8);
+  box-shadow:0 7px 20px #0003;transition:.2s;margin:5px;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn.secondary{background:#ffffff18;color:white;border:1px solid #ffffff40;box-shadow:none}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.creator{
+  margin:22px auto 0;padding:15px;border-radius:18px;
+  background:#ffffff0d;border:1px solid #ffffff20;
+  color:#e9e2ff;font-size:13px;line-height:2.1;
+}
+.creator strong{color:var(--gold)}
+.section-title{text-align:center;margin:12px 0 22px}
+.section-title p{color:#c9c5e3}
+.playerbar{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:13px 17px;background:#ffffff10;border:1px solid #ffffff20;
+  border-radius:17px;margin-bottom:18px;font-size:14px
+}
+.realms{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.realm{
+  position:relative;overflow:hidden;text-align:center;padding:20px 13px;
+  border:1px solid #ffffff35;border-radius:23px;min-height:190px;
+  background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:0 12px 28px #0003;cursor:pointer;color:white;
+  font:inherit;transition:.2s;
+}
+.realm:hover{transform:translateY(-5px) scale(1.01)}
+.realm:before{
+  content:"";position:absolute;width:180px;height:90px;bottom:-28px;left:-25px;
+  background:#ffffff18;border-radius:50%;filter:blur(3px)
+}
+.realm .art{font-size:58px;display:block;filter:drop-shadow(0 7px 7px #0005)}
+.realm h3{margin:5px 0;font-size:19px}
+.realm p{font-size:12px;margin:3px;color:#ffffffd9}
+.realm .lock{font-size:12px;margin-top:9px;color:#fff9}
+.forest{--c1:#17634d;--c2:#123a4c}
+.mountain{--c1:#385c91;--c2:#252d58}
+.temple{--c1:#8a573c;--c2:#51305d}
+.cave{--c1:#4e397d;--c2:#202447}
+.realm.locked{filter:grayscale(.65);opacity:.6}
+.progress-wrap{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#ff9bcf,#ffe29a);transition:.3s}
+.question-number{color:var(--gold);font-size:13px}
+.question{font-size:21px;line-height:1.9;margin:14px 0 22px}
+.options{display:grid;gap:11px}
+.option{
+  text-align:right;padding:14px 16px;border-radius:15px;
+  background:#ffffff10;border:1px solid #ffffff28;color:white;
+  font:inherit;cursor:pointer;transition:.2s;
+}
+.option:hover:not(:disabled){background:#ffffff20;border-color:#ffe29a}
+.option.correct{background:#1c9b6b55;border-color:#5de0aa}
+.option.wrong{background:#c34b6755;border-color:#ff8da3}
+.feedback{margin-top:17px;padding:15px;border-radius:15px;line-height:1.9;display:none}
+.feedback.show{display:block;background:#ffffff12;border:1px solid #ffffff25}
+.feedback strong{color:var(--gold)}
+.game-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:#d2cde8}
+.footer{text-align:center;color:#aaa4c6;font-size:11px;margin-top:25px;line-height:2}
+.result-icon{font-size:75px;text-align:center}
+.center{text-align:center}
+@media(max-width:560px){
+ .realms{grid-template-columns:1fr}
+ .realm{min-height:155px}
+ .panel{padding:19px}
+ .hero{padding:25px 14px}
+ .question{font-size:18px}
+}
+/* افکت جادویی MathQuest */
+@keyframes magicGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px #9b5de5;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px #d6a5ff;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes magicShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes magicPop {
+  0% { transform: scale(.7); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.magic-correct {
+  animation: magicGlow .7s ease-in-out 2;
+  border: 2px solid #b8ffca !important;
+}
+
+.magic-wrong {
+  animation: magicShake .35s ease-in-out;
+  border: 2px solid #ff8b9b !important;
+}
+
+.magic-pop {
+  animation: magicPop .6s ease-out;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">✨ MathQuest</div>
+    <div class="badge">ماجراجویی در سرزمین ریاضیات</div>
+  </div>
+
+  <section id="home" class="page active">
+    <div class="panel hero">
+      <div class="hero-art">🧙🏻‍♀️🌌</div>
+      <h1>MathQuest</h1>
+      <h2>راز سرزمین ریاضیات</h2>
+      <p class="subtitle">
+        سرزمین ریاضیات در خطر است!<br>
+        چهار سرزمین جادویی منتظر قهرمان ماجراجوی خود هستند.<br>
+        همراه ربات باهوش «مَت» شو، معماها را حل کن و راز بزرگ را کشف کن!
+      </p>
+      <div style="font-size:45px;margin:12px">🤖 🗝️ 🏰</div>
+      <input id="playerName" maxlength="22" placeholder="نام قهرمان را وارد کن">
+      <br>
+      <button class="btn" onclick="startGame()">شروع ماجراجویی 🚀</button>
+
+      <div class="creator">
+        <strong>طراح و سازنده:</strong> فاطمه علیزاده<br>
+        <strong>پایه و کلاس:</strong> نهم - ۹۰۴<br>
+        <strong>مدرسه:</strong> دبیرستان شاهد حکیمه، ناحیه ۳<br>
+        <strong>دبیر مربوطه:</strong> خانم رحمانیان
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="page">
+    <div class="section-title">
+      <h2>🗺️ نقشه‌ی سرزمین‌های جادویی</h2>
+      <p>قهرمان، چهار مرحله در انتظار توست. از اولین سرزمین شروع کن!</p>
+      </div>
+    <div class="playerbar">
+      <span>🧑‍🚀 قهرمان: <strong id="mapName"></strong></span>
+      <span>⭐ امتیاز کل: <strong id="mapScore">۰</strong></span>
+    </div>
+    <div class="realms">
+      <button class="realm forest" id="realm0" onclick="enterStage(0)">
+        <span class="art">🌲🦋🌳</span>
+        <h3>۱. جنگل مجموعه‌ها</h3>
+        <p>مجموعه‌ها، اجتماع، اشتراک و احتمال</p>
+        <div class="lock" id="lock0">🔓 آماده‌ی ورود</div>
+      </button>
+      <button class="realm mountain locked" id="realm1" onclick="enterStage(1)">
+        <span class="art">🏔️❄️🦅</span>
+        <h3>۲. کوه اعداد</h3>
+        <p>اعداد حقیقی، قدر مطلق و تقریب</p>
+        <div class="lock" id="lock1">🔒 قفل است</div>
+      </button>
+      <button class="realm temple locked" id="realm2" onclick="enterStage(2)">
+        <span class="art">🏛️📐✨</span>
+        <h3>۳. معبد هندسه</h3>
+        <p>استدلال، اثبات و تشابه</p>
+        <div class="lock" id="lock2">🔒 قفل است</div>
+      </button>
+      <button class="realm cave locked" id="realm3" onclick="enterStage(3)">
+        <span class="art">💎🪄🦇</span>
+        <h3>۴. غار توان‌ها</h3>
+        <p>توان، ریشه و نماد علمی</p>
+        <div class="lock" id="lock3">🔒 قفل است</div>
+      </button>
+    </div>
+    <div class="creator center">
+      <strong>طراح:</strong> فاطمه علیزاده | کلاس ۹۰۴<br>
+      دبیرستان شاهد حکیمه، ناحیه ۳ | دبیر: خانم رحمانیان
+    </div>
+    <div class="center"><button class="btn secondary" onclick="goHome()">بازگشت به صفحه‌ی اصلی</button></div>
+  </section>
+
+  <section id="game" class="page">
+    <div class="panel">
+      <div class="game-head">
+        <div>
+          <div class="small" id="stageName">سرزمین</div>
+          <h2 id="guideTitle">🤖 مت: آماده‌ای قهرمان؟</h2>
+        </div>
+        <div class="badge">⭐ امتیاز: <strong id="score">۰</strong></div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="question-number" id="questionNumber"></div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="center" style="margin-top:18px">
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none">سؤال بعدی ←</button>
+        <button class="btn secondary" onclick="showMap()">بازگشت به نقشه</button>
+      </div>
+    </div>
+    <div class="creator center">
+      <strong>طراح:</strong> فاطمه علیزاده | کلاس ۹۰۴<br>
+      دبیرستان شاهد حکیمه، ناحیه ۳ | دبیر: خانم رحمانیان
+    </div>
+  </section>
+
+  <section id="stageResult" class="page">
+    <div class="panel center">
+      <div class="result-icon">🎉🏆</div>
+      <h2 id="stageResultTitle">آفرین قهرمان!</h2>
+      <p class="subtitle" id="stageResultText"></p>
+      <button class="btn" onclick="showMap()">بازگشت به نقشه 🗺️</button>
+    </div>
+    <div class="creator center">
+      <strong>طراح:</strong> فاطمه علیزاده | کلاس ۹۰۴<br>
+      دبیرستان شاهد حکیمه، ناحیه ۳ | دبیر: خانم رحمانیان
+    </div>
+  </section>
+
+  <section id="finish" class="page">
+    <div class="panel center">
+      <div class="result-icon">👑🌟🏰</div>
+      <h1>قهرمان ریاضیات!</h1>
+      <h2>راز سرزمین ریاضیات کشف شد!</h2>
+      <p class="subtitle">تو با هوش، تلاش و حل معماها، چهار سرزمین را نجات دادی.</p>
+      <h2>امتیاز نهایی: <span id="finalScore">۰</span> ⭐</h2>
+      <button class="btn" onclick="restartGame()">شروع دوباره 🔄</button>
+      <button class="btn secondary" onclick="showMap()">دیدن نقشه</button>
+      <div class="creator">
+        <strong>طراح و سازنده:</strong> فاطمه علیزاده<br>
+        <strong>پایه و کلاس:</strong> نهم - ۹۰۴<br>
+        <strong>مدرسه:</strong> دبیرستان شاهد حکیمه، ناحیه ۳<br>
+        <strong>دبیر مربوطه:</strong> خانم رحمانیان
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    MathQuest | یک ماجراجویی آموزشی برای یادگیری ریاضی نهم<br>
+    طراحی و توسعه‌ی دانش‌آموزی
+  </div>
+</div>
+
+<script>
+  let audioCtx;
+  function playSound(type) {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  if (!audioCtx) audioCtx = new AudioContext();
+  if (audioCtx.state === "suspended") audioCtx.resume()
+    const now = audioCtx.currentTime;
+  const notes = type === "correct"
+    ? [523.25, 659.25, 783.99]
+    : [220, 185];
+
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.001, now + i * 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.12 + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.22);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now + i * 0.12);
+    osc.stop(now + i * 0.12 + 0.23);
+  });
+}
+const stages = [
+{
+ name:"🌲 جنگل مجموعه‌ها",
+ intro:"به جنگل مجموعه‌ها خوش آمدی! برای عبور از جنگل، معماهای مجموعه‌ای را حل کن.",
+ questions:[
+  {q:"اگر A={۱،۲،۳} و B={۲،۳،۴} باشد، A∪B کدام است؟",o:["{۲،۳}","{۱،۲،۳،۴}","{۱،۴}","{۱،۲}"],a:1,e:"اجتماع دو مجموعه شامل همه‌ی اعضای هر دو مجموعه، بدون تکرار است."},
+  {q:"اشتراک دو مجموعه A={۱،۲،۳} و B={۲،۴} کدام است؟",o:["{۱،۳}","{۲}","{۱،۲،۳،۴}","∅"],a:1,e:"اشتراک یعنی عضوهایی که در هر دو مجموعه وجود دارند؛ اینجا فقط ۲."},
+  {q:"اگر A={۱،۲،۳} و B={۲،۴} باشد، A-B کدام است؟",o:["{۲}","{۴}","{۱،۳}","{۱،۲،۳،۴}"],a:2,e:"تفاضل A-B یعنی اعضای A که در B نیستند؛ پس ۱ و ۳."},
+  {q:"کدام گزینه یک مجموعه‌ی تهی را نشان می‌دهد؟",o:["{۰}","{∅}","∅","{۱}"],a:2,e:"مجموعه‌ی تهی هیچ عضوی ندارد و با ∅ نشان داده می‌شود."},
+  {q:"در پرتاب یک تاس سالم، احتمال آمدن عدد ۶ چقدر است؟",o:["۱/۲","۱/۳","۱/۶","۵/۶"],a:2,e:"تاس ۶ حالت هم‌شانس دارد و فقط یک حالت مطلوب است؛ پس احتمال ۱/۶ است."}
+ ]
+},
+{
+ name:"🏔️ کوه اعداد",
+ intro:"هوای کوه سرد است! با دانستن ویژگی اعداد حقیقی راه قله را پیدا کن.",
+ questions:[
+  {q:"کدام عدد گنگ است؟",o:["۱/۲","۰/۷۵","√۲","−۳"],a:2,e:"عدد √۲ را نمی‌توان به صورت کسر دو عدد صحیح نوشت؛ پس گنگ است."},
+  {q:"قدر مطلق عدد −۷ کدام است؟",o:["−۷","۷","۰","۱"],a:1,e:"قدر مطلق فاصله‌ی عدد از صفر است و همیشه نامنفی است."},
+  {q:"کدام عدد بین ۲ و ۳ قرار دارد؟",o:["۱/۵","√۵","۴","−۲"],a:1,e:"چون √۵ تقریباً ۲٫۲۴ است، بین ۲ و ۳ قرار می‌گیرد."},
+  {q:"تقریب عدد ۳٫۷۸ تا یک رقم اعشار کدام است؟",o:["۳٫۷","۳٫۸","۳٫۷۹","۴"],a:1,e:"رقم صدم ۸ است؛ بنابراین رقم دهم را یک واحد زیاد می‌کنیم."},
+  {q:"کدام گزینه یک عدد گویاست؟",o:["√۳","π","−۵/۲","√۷"],a:2,e:"عدد گویا را می‌توان به صورت نسبت دو عدد صحیح نوشت؛ −۵/۲ گویاست."}
+ ]
+},
+{
+ name:"🏛️ معبد هندسه",
+ intro:"دروازه‌ی معبد فقط با استدلال درست باز می‌شود. آماده‌ای؟",
+ questions:[
+  {q:"مجموع زاویه‌های داخلی هر مثلث چند درجه است؟",o:["۹۰","۱۸۰","۲۷۰","۳۶۰"],a:1,e:"مجموع زاویه‌های داخلی هر مثلث برابر ۱۸۰ درجه است."},
+  {q:"اگر دو زاویه‌ی دو مثلث با هم برابر باشند، زاویه‌ی سوم آن‌ها چه وضعی دارد؟",o:["حتماً متفاوت است","برابر است","۹۰ درجه است","صفر است"],a:1,e:"چون مجموع زاویه‌های هر مثلث ۱۸۰ درجه است، زاویه‌ی سوم نیز برابر می‌شود."},
+  {q:"برای هم‌نهشتی دو مثلث به روش ضلع، ضلع، ضلع چه چیزی لازم است؟",o:["سه ضلع متناظر برابر","سه زاویه برابر","فقط یک ضلع برابر","محیط‌های متفاوت"],a:0,e:"اگر سه ضلع یک مثلث با سه ضلع متناظر مثلث دیگر برابر باشند، دو مثلث هم‌نهشت‌اند."},
+  {q:"در دو شکل متشابه، نسبت ضلع‌های متناظر چگونه است؟",o:["همیشه متفاوت","ثابت و برابر","همیشه صفر","نامشخص"],a:1,e:"در شکل‌های متشابه، نسبت ضلع‌های متناظر ثابت است."},
+  {q:"اگر دو مثلث هم‌نهشت باشند، کدام مورد درست است؟",o:["فقط مساحت برابر است","فقط محیط برابر است","همه‌ی ضلع‌ها و زاویه‌های متناظر برابرند","هیچ شباهتی ندارند"],a:2,e:"مثلث‌های هم‌نهشت از نظر شکل و اندازه کاملاً برابرند."}
+ ]
+},
+{
+ name:"💎 غار توان‌ها",
+ intro:"آخرین مرحله! راز سنگ‌های جادویی در توان‌ها و ریشه‌ها پنهان شده است.",
+ questions:[
+  {q:"حاصل ۲³ کدام است؟",o:["۶","۸","۹","۱۲"],a:1,e:"۲³ یعنی ۲×۲×۲ که برابر ۸ است."},
+  {q:"حاصل ۵⁰ (پنج به توان صفر) چیست؟",o:["۰","۱","۵","۲۵"],a:1,e:"هر عدد ناصفر به توان صفر برابر ۱ است."},
+  {q:"حاصل √۸۱ کدام است؟",o:["۷","۸","۹","۱۰"],a:2,e:"چون ۹×۹=۸۱، ریشه‌ی دوم ۸۱ برابر ۹ است."},
+   {q:"نمایش علمی عدد ۴۵۰۰۰۰ کدام است؟",o:["۴۵×۱۰⁴","۴٫۵×۱۰⁵","۴٫۵×۱۰⁴","۰٫۴۵×۱۰⁵"],a:1,e:"در نماد علمی، عدد باید بین ۱ و ۱۰ باشد؛ ۴۵۰۰۰۰=۴٫۵×۱۰⁵."},
+  {q:"حاصل ۱۰³×۱۰² کدام است؟",o:["۱۰⁵","۱۰⁶","۱۰¹","۱۰⁹"],a:0,e:"در ضرب توان‌های هم‌پایه، توان‌ها را جمع می‌کنیم: ۳+۲=۵."}
+ ]
+}
+];
+
+let player="قهرمان";
+let score=0;
+let unlocked=0;
+let stageIndex=0;
+let questionIndex=0;
+let answered=false;
+let stageCorrect=0;
+
+const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function startGame(){
+ const input=document.getElementById("playerName").value.trim();
+ player=input||"قهرمان";
+ updateMap();
+ showPage("map");
+}
+function goHome(){showPage("home")}
+function updateMap(){
+ document.getElementById("mapName").textContent=player;
+ document.getElementById("mapScore").textContent=fa(score);
+ for(let i=0;i<4;i++){
+  const card=document.getElementById("realm"+i);
+  const lock=document.getElementById("lock"+i);
+  const open=i<=unlocked;
+  card.classList.toggle("locked",!open);
+  lock.textContent=open?"🔓 آماده‌ی ورود":"🔒 قفل است";
+ }
+}
+function showMap(){updateMap();showPage("map")}
+function enterStage(i){
+ if(i>unlocked)return;
+ stageIndex=i;questionIndex=0;stageCorrect=0;
+ document.getElementById("stageName").textContent=stages[i].name;
+ document.getElementById("guideTitle").textContent="🤖 مت: "+stages[i].intro;
+ showPage("game");
+ showQuestion();
+}
+function showQuestion(){
+ answered=false;
+ const item=stages[stageIndex].questions[questionIndex];
+ document.getElementById("questionNumber").textContent=
+  "مرحله "+fa(stageIndex+1)+" | سؤال "+fa(questionIndex+1)+" از ۵";
+ document.getElementById("questionText").textContent=item.q;
+ document.getElementById("score").textContent=fa(score);
+ document.getElementById("progress").style.width=((questionIndex)/5*100)+"%";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").style.display="none";
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ item.o.forEach((option,index)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=(index+1)+" ـ "+option;
+  b.onclick=()=>checkAnswer(index,b);
+  box.appendChild(b);
+ });
+}
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const item=stages[stageIndex].questions[questionIndex];
+ const buttons=[...document.querySelectorAll(".option")];
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+if(i===item.a)b.classList.add("correct","magic-correct");
+ });
+ const feedback=document.getElementById("feedback");
+ if(index===item.a){
+   playSound("correct");
+  score+=10;stageCorrect++;
+  feedback.innerHTML="🌟 <strong>آفرین! پاسخ درست بود.</strong><br>"+item.e+"<br>۱۰ امتیاز گرفتی!";
+ }else{
+ playSound("wrong");
+button.classList.add("wrong","magic-wrong");
+  feedback.innerHTML="💡 <strong>این بار درست نبود، اشکالی ندارد!</strong><br>پاسخ درست: "+item.o[item.a]+"<br>"+item.e;
+ }
+ feedback.classList.add("show");
+ document.getElementById("score").textContent=fa(score);
+ document.getElementById("progress").style.width=((questionIndex+1)/5*100)+"%";
+ document.getElementById("nextBtn").style.display="inline-block";
+ document.getElementById("nextBtn").textContent=questionIndex===4?"پایان مرحله 🏆":"سؤال بعدی ←";
+}
+function nextQuestion(){
+ if(!answered)return;
+ if(questionIndex<4){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishStage();
+ }
+}
+function celebrateVictory(){
+  const style = document.createElement("style");
+  style.textContent = 
+    @keyframes victoryFall {
+      0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  ;
+  document.head.appendChild(style);
+
+  const layer = document.createElement("div");
+  layer.id = "victoryConfetti";
+  Object.assign(layer.style, {
+    position: "fixed",
+    inset: "0",
+    pointerEvents: "none",
+    overflow: "hidden",
+    zIndex: "9999"
+  });
+
+  const symbols = ["✨", "🎉", "⭐", "💜", "🎊"];
+
+  for(let i = 0; i < 45; i++){
+    const star = document.createElement("span");
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    Object.assign(star.style, {
+      position: "absolute",
+      left: Math.random() * 100 + "%",
+      top: "-30px",
+      fontSize: (18 + Math.random() * 20) + "px",
+      animation: victoryFall ${2 + Math.random() * 2}s linear forwards
+    });
+
+    layer.appendChild(star);
+  }
+
+  document.body.appendChild(layer);
+
+  setTimeout(() => {
+    layer.remove();
+    style.remove();
+  }, 5000);
+}
+  function finishStage(){
+ document.getElementById("stageResultTitle").textContent="آفرین "+player+"!";
+ document.getElementById("stageResultText").textContent=
+  "تو مرحله‌ی "+stages[stageIndex].name+" را به پایان رساندی و از ۵ سؤال، به "+fa(stageCorrect)+" سؤال پاسخ درست دادی. امتیاز کل تو "+fa(score)+" است.";
+ if(stageIndex===3){
+  document.getElementById("finalScore").textContent=fa(score);
+  showPage("finish");
+   celebrateVictory();
+ }else{
+  unlocked=Math.max(unlocked,stageIndex+1);
+  showPage("stageResult");
+ }
+}
+function restartGame(){
+ score=0;unlocked=0;stageIndex=0;questionIndex=0;
+ document.getElementById("playerName").value=player;
+ updateMap();
+ showPage("map");
+}
+</script>
+</body>
+</html>
